@@ -1,0 +1,75 @@
+/*
+Trabalho N2 - Algoritmos I
+Nomes: Luan Salles, Kaue Leon, Eduardo Lemos
+
+Simulacao de um dia de vendas de uma loja.
+Os precos vao de 5 a 100 reais, cada cliente compra um produto.
+O numero de produtos, numero de clientes, precos e compras sao
+gerados aleatoriamente.
+
+Maximo de produtos: 200
+Maximo de clientes: 50
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define PRODUTOS 200
+#define CLIENTES 50
+
+// funcao que gera um numero aleatorio entre 0 e n-1
+int sorteia(int n)
+{
+    return rand() % n;
+}
+
+int main()
+{
+    int i, npro, ncli, p;
+    int compra[CLIENTES];
+    float preco[PRODUTOS];
+    float total;
+
+    // muda a semente a cada execucao, assim os numeros mudam toda vez
+    srand((unsigned)time(NULL));
+
+    // gera o numero de produtos da loja, entre 1 e 200
+    npro = 1 + sorteia(PRODUTOS);
+
+    // gera o preco de cada produto, entre 5 e 100
+    for (i = 0; i < npro; i++)
+    {
+        p = 5 + sorteia(96);
+        preco[i] = p;
+    }
+
+    // gera o numero de clientes, entre 1 e 50
+    ncli = 1 + sorteia(CLIENTES);
+
+    // cada cliente compra um produto (numero do produto sorteado)
+    for (i = 0; i < ncli; i++)
+    {
+        compra[i] = sorteia(npro);
+    }
+
+    // mostra os dados da simulacao
+    printf("Simulacao para:\n");
+    printf("  %d produtos\n", npro);
+    printf("  %d clientes\n", ncli);
+    printf("---------------------------------\n");
+    printf("Cliente   Produto   Valor (R$)\n");
+    printf("---------------------------------\n");
+
+    total = 0;
+    for (i = 0; i < ncli; i++)
+    {
+        printf("  %d        %d        %.2f\n", i, compra[i], preco[compra[i]]);
+        total = total + preco[compra[i]];
+    }
+
+    printf("---------------------------------\n");
+    printf("TOTAL DE VENDAS   %.2f\n", total);
+
+    return 0;
+}
